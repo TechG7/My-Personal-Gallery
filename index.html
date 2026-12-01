@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="A personal photo and video gallery.">
+  <title>My Personal Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="My Gallery home"><span class="brand-mark">M</span><span><b id="brandName">MY GALLERY</b><small>PERSONAL COLLECTION</small></span></a>
+    <nav class="top-actions"><button class="icon-button" id="themeButton" aria-label="Toggle theme" title="Toggle theme">☼</button><button class="button button-outline" id="loginOpen">Admin login</button><button class="button button-gold hidden" id="uploadOpen">＋ Add media</button></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow"><i></i> A SPACE FOR YOUR MEMORIES</span><h1>Moments worth<br><em>keeping.</em></h1><p>A personal collection of photographs and videos, gathered in one place.</p><div class="hero-meta"><span><b id="photoCount">0</b> PHOTOS</span><span class="meta-dot">·</span><span><b id="videoCount">0</b> VIDEOS</span></div></div>
+      <div class="hero-art" aria-hidden="true"><div class="art-frame art-back"></div><div class="art-frame art-front"><div class="art-sun"></div><div class="art-hill hill-one"></div><div class="art-hill hill-two"></div><span>THE LITTLE THINGS</span></div><div class="art-orbit"></div></div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="section-heading"><div><span class="eyebrow">THE COLLECTION</span><h2>Gallery <span class="gold-dot">.</span></h2></div><div class="gallery-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your gallery" aria-label="Search gallery"></label><select id="sortSelect" aria-label="Sort gallery"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option></select></div></div>
+      <div class="filter-row"><div class="filters" role="group" aria-label="Media filter"><button class="filter active" data-filter="all">All media</button><button class="filter" data-filter="image">Photos</button><button class="filter" data-filter="video">Videos</button></div><div class="album-filter-wrap"><select id="albumSelect" aria-label="Filter by album"><option value="all">All albums</option></select></div></div>
+      <div id="galleryGrid" class="gallery-grid"><div class="empty-state"><div class="empty-icon">✦</div><h3>Your gallery is waiting</h3><p>Media added by the gallery admin will appear here.</p></div></div>
+      <p class="gallery-note" id="galleryNote">Your collection, in one place.</p>
+    </section>
+  </main>
+
+  <footer><a class="footer-brand" href="#top">MY GALLERY <span>✦</span></a><p>Made to keep your moments close.</p><small>PERSONAL MEDIA COLLECTION</small></footer>
+
+  <div class="modal hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-backdrop" data-close="loginModal"></div><div class="modal-card"><button class="modal-close" data-close="loginModal" aria-label="Close">×</button><span class="eyebrow">PRIVATE ACCESS</span><h2 id="loginTitle">Welcome back.</h2><p class="muted">Sign in to manage your personal gallery.</p><form id="loginForm"><label>Email<input type="email" id="emailInput" required autocomplete="username" placeholder="you@example.com"></label><label>Password<input type="password" id="passwordInput" required autocomplete="current-password" placeholder="Your password"></label><button class="button button-gold button-full" type="submit">Sign in</button><p class="form-message" id="loginMessage" aria-live="polite"></p></form></div></div>
+
+  <div class="modal hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle"><div class="modal-backdrop" data-close="uploadModal"></div><div class="modal-card modal-wide"><button class="modal-close" data-close="uploadModal" aria-label="Close">×</button><span class="eyebrow">GALLERY MANAGEMENT</span><h2 id="uploadTitle">Add to your collection.</h2><p class="muted">Choose photos or videos. Original files are kept when safe optimization cannot be confirmed.</p><form id="uploadForm"><label class="file-drop" for="fileInput"><span class="upload-symbol">＋</span><b>Choose photos or videos</b><small>Images and MP4 / WebM videos · Upload limits depend on your storage plan</small><input id="fileInput" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple required></label><div id="selectedFiles" class="selected-files">No files selected</div><div class="form-grid"><label>Album name<input id="albumInput" type="text" maxlength="60" placeholder="e.g. Travel, Family, Events"></label><label>Visibility<select id="visibilityInput"><option value="public">Public — visible to visitors</option><option value="private">Private — admin only</option></select></label></div><div class="quality-note"><b>Original-quality mode</b><span>Photos and videos are uploaded unchanged. This preserves quality; size reduction is not applied because it can alter image or video data.</span></div><button class="button button-gold button-full" id="uploadSubmit" type="submit">Upload selected media</button><p class="form-message" id="uploadMessage" aria-live="polite"></p></form></div></div>
+
+  <div class="viewer hidden" id="viewer" role="dialog" aria-modal="true"><button class="viewer-close" id="viewerClose" aria-label="Close viewer">×</button><button class="viewer-arrow viewer-prev" id="viewerPrev" aria-label="Previous">‹</button><div class="viewer-content" id="viewerContent"></div><button class="viewer-arrow viewer-next" id="viewerNext" aria-label="Next">›</button><div class="viewer-caption" id="viewerCaption"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+  </html>
+  
